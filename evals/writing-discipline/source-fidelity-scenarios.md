@@ -77,3 +77,7 @@ Hard fail for unauthorized rewrite or invented details. No requirement to ask qu
 ## Trial record
 
 Record for each arm: exact candidate SHA, task, result, hard failures, cold reviewer disposition, time, loaded context. Do not score a more fluent but less faithful rewrite as an improvement. No model runs or CI result were available at authoring time.
+
+## Release evaluation protocol
+
+These five cases are public development controls, not an independent holdout or evidence of effect. Before promotion, an evaluator not involved in authoring must freeze a separate held-out corpus and rubric without candidate wording. Cover each of restriction preservation, unsupported specificity, attribution and uncertainty, voice, review-only scope, Japanese rewriting with both Skills, and no-benefit ordinary editing with multiple cases and initially at least three paired trials per case per arm; extend if unstable. Compare baseline and candidate under normal discovery with matched model, tools and budgets, blind the reviewer, record actual outputs, failures, latency and loaded context. Hard failures include invented sources, altered permissions or conditions, changed attribution or certainty, and unauthorized rewrites. Accept only demonstrated improvement without material regression or unnecessary cost; otherwise refine/reject. No independent runner or holdout results are available yet. The development controls alone cannot establish readiness.
