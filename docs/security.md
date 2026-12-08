@@ -36,12 +36,12 @@ Before a Skill lands on a release trunk:
 - No third-party text is reproduced beyond what license and attribution permit. Sources beyond short quotes must be referenced by link.
 - No instructions refer to absolute host paths, environment variables, secrets, or unverified external commands.
 - No normative rule is presented as universal when it is one source's house style.
-- `node scripts/validate-skills.mjs` passes for the Skill and its `references/`.
+- `node validate-skills.mjs` passes for the Skill and its `references/`.
 - A cold reader, given only the Skill and not the authoring conversation, can apply it without mis-activation.
 
 ## Release-time security checks
 
-- `release-source-check.yml` is a required check on every PR to `main`; it confirms the head branch matches `release-*`.
+- `release_source_check.yml` is a required check on every PR to `main`; it confirms the head branch matches `release-*`.
 - Linear history is enforced on `main`; merge commits and force pushes are blocked.
 - Admins are not exempt from protection.
 - The release PR body must list any advisories addressed in the release.

@@ -4,14 +4,9 @@
 
 ## Skill taxonomy
 
-Skills live under two roots:
+Skills live under `skills/`; each one solves a recurring writing problem and is named `<skill-name>/SKILL.md`. The minimal starter skeleton is kept as a copyable asset of the authoring Skill at `skills/skill-authoring/assets/minimal-skill/SKILL.md`; new Skills are still drafted under `skills/` after research + trial.
 
-| Root | Purpose | Naming |
-| --- | --- | --- |
-| `skills/` | First-class Skills. Each one solves a recurring writing problem. | `<skill-name>/SKILL.md` |
-| `templates/` | Skeleton / starter Skills. Promote to `skills/` after research + trial. | `<skill-name>/SKILL.md` |
-
-Each `SKILL.md` has YAML frontmatter with `name` (must equal the directory name) and `description` (must start with `Use when` or `Use this when`). The structural minimum is enforced by `scripts/validate-skills.mjs`; the substantive rules live in `skills/skill-authoring/SKILL.md`.
+Each `SKILL.md` has YAML frontmatter with `name` (must equal the directory name) and `description` (must start with `Use when` or `Use this when`). The structural minimum is enforced by `validate-skills.mjs`; the substantive rules live in `skills/skill-authoring/SKILL.md`.
 
 Foundation rules live in `skills/writing-discipline/SKILL.md`. Specialized Skills must refine a writing problem; they must not silently weaken foundation rules.
 
