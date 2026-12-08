@@ -101,7 +101,7 @@ Do not store secrets, machine-specific absolute paths, or private reasoning. A f
 4. Identify any active child agents via the supervisor's child registry (if available). Classify each as running, completed, failed, or orphaned.
 5. Read this document, `docs/release.md`, and the foundation Skills (`skills/writing-discipline/SKILL.md`, `skills/skill-authoring/SKILL.md`) before resuming implementation work.
 6. Resume work at the latest recorded `next_steps` for each branch. Do not trust the conversation log.
-7. After resuming, run the validator (`node scripts/validate-skills.mjs`) and any CI checks for the affected branch. Treat their output as the ground truth for the current state.
+7. After resuming, run the validator (`node validate-skills.mjs`) and any CI checks for the affected branch. Treat their output as the ground truth for the current state.
 
 ## Parent / child split-brain prevention
 

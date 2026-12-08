@@ -12,7 +12,6 @@
 # Skill files: any change that adds, removes, or edits a Skill must be
 # reviewed by the writing-skills maintainer.
 /skills/                             @rebuildup
-/templates/                          @rebuildup
 
 # Repository workflow, infrastructure, and protection changes require
 # maintainer review.

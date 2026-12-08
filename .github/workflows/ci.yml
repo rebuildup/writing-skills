@@ -1,7 +1,7 @@
 name: ci
 
 # Skill validation: deterministic structural checks for SKILL.md files.
-# Triggers only when Skills, templates, or the validator script change, so an
+# Triggers only when Skills or the validator script change, so an
 # infrastructure-only PR does not require the validator to run.
 
 on:
@@ -10,8 +10,7 @@ on:
       - "**"
     paths:
       - "skills/**"
-      - "templates/**"
-      - "scripts/validate-skills.mjs"
+      - "validate-skills.mjs"
       - "evals/**"
       - ".github/workflows/ci.yml"
   pull_request:
@@ -19,8 +18,7 @@ on:
       - "**"
     paths:
       - "skills/**"
-      - "templates/**"
-      - "scripts/validate-skills.mjs"
+      - "validate-skills.mjs"
       - "evals/**"
       - ".github/workflows/ci.yml"
 
@@ -43,7 +41,7 @@ jobs:
           node-version: "20"
 
       - name: Run Skill validation
-        run: node scripts/validate-skills.mjs
+        run: node validate-skills.mjs
 
       - name: Run writing-discipline grader controls
         run: bash evals/writing-discipline/controls.sh

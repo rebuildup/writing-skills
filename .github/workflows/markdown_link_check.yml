@@ -12,13 +12,13 @@ on:
       - "**"
     paths:
       - "**/*.md"
-      - ".github/workflows/markdown-link-check.yml"
+      - ".github/workflows/markdown_link_check.yml"
   pull_request:
     branches:
       - "**"
     paths:
       - "**/*.md"
-      - ".github/workflows/markdown-link-check.yml"
+      - ".github/workflows/markdown_link_check.yml"
 
 permissions:
   contents: read
