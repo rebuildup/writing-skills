@@ -4,3 +4,8 @@
 Thumbs.db
 
 __pycache__/
+
+# Secrets / local environment
+.env
+.env.*
+!.env.example

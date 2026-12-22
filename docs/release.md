@@ -31,7 +31,7 @@ Native conversation history, local-only files, and supervisor-only databases are
 - Stale approvals are dismissed on new push.
 - Conversation resolution is required.
 - Admins are not exempt (`enforce_admins: true`).
-- The only path to `main` is a release PR `release-x-y-z -> main`. A required CI check (`release-source-check.yml`) verifies `base == main && head matches release-*` on every PR to `main`.
+- The only path to `main` is a release PR `release-x-y-z -> main`. A required CI check (`release_source_check.yml`) verifies `base == main && head matches release-*` on every PR to `main`.
 
 If a change must bypass the release path (for example, an emergency advisory patch), open a new Issue, decide the release scope and date explicitly, and create a new `release-x-y-z` branch from the latest `main`. There is no other way.
 

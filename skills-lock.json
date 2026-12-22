@@ -65,14 +65,6 @@
       "skillPath": "skills/interaction-discipline/SKILL.md",
       "computedHash": "2a3b9189db4aad711ad6c40b3b57e12edfef35161d52b0c3cc7bf64781025b12"
     },
-    "linear-release-control": {
-      "source": "rebuildup/aude-skills",
-      "ref": "7a9e7188b63b4abc640fe0b0f763d05987bda8e6",
-      "commit": "7a9e7188b63b4abc640fe0b0f763d05987bda8e6",
-      "sourceType": "github",
-      "skillPath": "skills/linear-release-control/SKILL.md",
-      "computedHash": "82e48640df5c503496093ad8a955de8dd8a13faab3a8d6cd4468be237f4da072"
-    },
     "onboarding": {
       "source": "rebuildup/aude-skills",
       "ref": "f343399c874919e6231a4f23aae4169f21c2fd0d",

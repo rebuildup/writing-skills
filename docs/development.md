@@ -19,7 +19,7 @@ cd writing-skills
 ## Validate locally
 
 ```sh
-node scripts/validate-skills.mjs
+node validate-skills.mjs
 ```
 
 The validator checks every `SKILL.md` for valid YAML frontmatter, `name`/`description` keys, directory-name match, activation phrase, required `Scope` section, and broken internal links. The script exits non-zero on the first structural failure.
@@ -30,7 +30,7 @@ The validator checks every `SKILL.md` for valid YAML frontmatter, `name`/`descri
 | --- | --- |
 | `skills/writing-discipline/SKILL.md` | Creating or editing any persistent or reader-facing prose. |
 | `skills/skill-authoring/SKILL.md` | Promoting a writing problem into a first-class Skill. |
-| `templates/minimal-skill/SKILL.md` | Skeleton to copy when starting a new Skill. |
+| `skills/skill-authoring/assets/minimal-skill/SKILL.md` | Skeleton to copy when starting a new Skill. |
 
 Install into your local Skill runtime with:
 
@@ -56,8 +56,8 @@ The full workflow lives in `docs/release.md`. The short version:
 
 1. Open an Issue describing the writing problem, audience, boundary, and target release.
 2. Research before authoring. See `skills/skill-authoring/SKILL.md` §2 for the source priority per category.
-3. Draft the Skill starting from `templates/minimal-skill/SKILL.md`. Keep it minimal.
-4. Validate: `node scripts/validate-skills.mjs`.
+3. Draft the Skill starting from `skills/skill-authoring/assets/minimal-skill/SKILL.md`. Keep it minimal.
+4. Validate: `node validate-skills.mjs`.
 5. Apply the Skill to at least one real artifact; rereading it from a cold-reader perspective.
 6. Open a Draft PR. Promote to Ready only after CI green and cold-reader verification passes.
 

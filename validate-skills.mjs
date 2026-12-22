@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Skill validation: deterministic structural checks for files under skills/
-// and templates/. Runs in CI and locally. Exits non-zero on any failure.
+// Skill validation: deterministic structural checks for SKILL.md files under
+// skills/ (including copyable skeletons kept in a package's assets/). Runs in
+// CI and locally. Exits non-zero on any failure.
 //
 // Checks:
 //   1. SKILL.md exists for every directory directly under skills/
@@ -19,9 +20,12 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPO_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const REPO_DIR = resolve(dirname(fileURLToPath(import.meta.url)));
 
-const ROOTS = ["skills", "templates"];
+const ROOTS = ["skills"];
+// Skeletons kept as assets of a Skill package (e.g. the minimal starter under
+// skill-authoring) are validated with the template rules, not the strict ones.
+const ASSET_ROOTS = ["skills"];
 
 const failures = [];
 
@@ -57,7 +61,7 @@ function listMarkdownFiles(dir) {
 
 function checkSkill(skillFile) {
   const rel = relative(REPO_DIR, skillFile);
-  const isTemplate = rel.startsWith("templates/");
+  const isTemplate = rel.includes("/assets/");
   const text = readFileSync(skillFile, "utf8");
   const fm = readFrontmatter(text);
   if (!fm) {
@@ -126,8 +130,16 @@ const all = [];
 for (const root of ROOTS) {
   all.push(...listMarkdownFiles(join(REPO_DIR, root)));
 }
+for (const root of ASSET_ROOTS) {
+  const rootDir = join(REPO_DIR, root);
+  if (!existsSync(rootDir)) continue;
+  for (const entry of readdirSync(rootDir)) {
+    const assetsDir = join(rootDir, entry, "assets");
+    if (existsSync(assetsDir)) all.push(...listMarkdownFiles(assetsDir));
+  }
+}
 if (all.length === 0) {
-  console.log("Skill validation: no SKILL.md files found under skills/ or templates/; nothing to check.");
+  console.log("Skill validation: no SKILL.md files found under skills/; nothing to check.");
   process.exit(0);
 }
 

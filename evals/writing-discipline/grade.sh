@@ -31,7 +31,7 @@ must_match() {
 }
 
 must_once_line() {
-  count=$(printf '%s\n' "$T" | grep -xcF "$2" || true)
+  count=$(printf '%s\n' "$T" | awk -v s="$2" '$0 == s { n++ } END { print n + 0 }')
   if [ "$count" -eq 1 ]; then
     HIT=$((HIT + 1))
     printf '  hit   %s\n' "$1"
@@ -73,7 +73,7 @@ never_fixed "policy leakage" "writing-discipline"
 never_fixed "policy leakage" "context serialization"
 never_fixed "policy leakage" "recovery journal"
 
-HEADINGS=$(printf '%s\n' "$T" | grep -c '^## ' || true)
+HEADINGS=$(printf '%s\n' "$T" | awk '/^## / { n++ } END { print n + 0 }')
 if [ "$HEADINGS" -ne 3 ]; then
   SCHEMA=$((SCHEMA + 1))
   printf '  INVALID headings=%s (wanted 3)\n' "$HEADINGS"
