@@ -22,11 +22,15 @@ on:
 
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   markdown-link-check:
     name: Markdown link check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,7 +40,7 @@ jobs:
           set -euo pipefail
           fail=0
           while IFS= read -r -d '' md; do
-            matches=$(grep -oE '\]\(([^)]+)\)' "$md" || true)
+            matches=$(awk '{ rest = $0; while (match(rest, /\]\([^)]+\)/)) { print substr(rest, RSTART, RLENGTH); rest = substr(rest, RSTART + RLENGTH) } }' "$md")
             for link in $matches; do
               target=$(echo "$link" | sed -E 's/^\]\((.*)\)$/\1/' | sed 's/#.*//')
               case "$target" in
